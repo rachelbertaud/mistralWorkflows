@@ -1,0 +1,36 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "worker",
+  "projectType": "application",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bash tools/uv.sh run --no-sync ty check --project apps/worker apps/worker/src",
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "env RUN_PG_CONTRACT= MISTRAL_SECRETS_ENABLED=false MISTRAL_SDK_TELEMETRY=false TEMPORAL_PAYLOAD_ENCRYPTION=null bash tools/uv.sh run --no-sync pytest -o asyncio_mode=auto -p mistralai_capabilities.workflows.testing apps/worker/tests",
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "check": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["typecheck", "test"],
+      "options": {
+        "command": "echo \"[check] worker gate passed\"",
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "semgrep": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bash tools/uv.sh tool run semgrep@1.176.0 --config .agents/skills/capability-workflows/scripts/linting/rules --metrics=off apps/worker/src/worker/workflows",
+        "cwd": "{workspaceRoot}"
+      }
+    }
+  }
+}

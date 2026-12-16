@@ -1,0 +1,60 @@
+# Dependencies
+node_modules
+
+# Build outputs
+dist
+build
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env*.local
+
+# Local package-manager configuration (may contain tokens)
+.npmrc
+
+# Python / uv
+.venv
+**/.venv
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+# Keep the settings package when a parent repo ignores `env/` or `ENV/`.
+!/packages/py/env/
+!/packages/py/env/**/env/
+
+# IDEs and editors
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs (directories root-only: a bare name also hides same-named source dirs at any depth)
+/logs/
+*.log
+
+# Nx
+.nx
+
+# Testing
+coverage
+.coverage
+.coverage.*
+coverage.xml
+
+# Misc (tmp/temp root-only, like logs/ above)
+*.tgz
+.cache
+/tmp/
+/temp/
+
+# Agent scratch files and playwright-cli output (snapshots, console logs; written where it runs)
+.scratch/
+.playwright-cli/

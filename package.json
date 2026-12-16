@@ -1,0 +1,38 @@
+{
+  "name": "github__rachelbertaud__mistralWorkflows",
+  "private": true,
+  "workspaces": {
+    "//packages": "Globs, never literals: every member is contributed by a capability, so the set has to follow selection. bun hard-errors on a listed path that does not exist (`error: Workspace not found \"apps/web\"`) but is happy with a glob matching nothing, and skips a matched directory with no package.json — which is what keeps the app's Python modules out.",
+    "packages": [
+      "apps/*",
+      "packages/ts/*"
+    ],
+    "catalog": {
+      "typescript": "^6",
+      "@types/bun": "^1.4.4"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "build": "nx run-many --target=build",
+    "test": "nx run-many --target=test",
+    "check": "nx run-many --target=build && nx run-many --target=check",
+    "install-all": "bash tools/install.sh",
+    "lock": "bash tools/uv.sh lock"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "nx": "^24.0.6",
+    "typescript": "catalog:"
+  },
+  "//overrides-minimatch": "`minimatch` is held at 11.0.10, past GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4 (moderate, fixed in 11.0.8): `nx` 24.0.x pins 10.2.5 exactly, so only an override reaches it. `nx` 24.1 itself moved to 11.0.8, so its use of the API holds on 11. Inert when nothing depends on minimatch. Drop this pin once the app's `nx` requires 11.0.8 or later.",
+  "overrides": {
+    "minimatch": "11.0.10"
+  },
+  "packageManager": "bun@1.4.4",
+  "dependencies": {
+    "@mistralai-capabilities/backend-workflows": "0.1.99",
+    "@mistralai-capabilities/base-core": "0.1.99",
+    "@mistralai-capabilities/deployment-apps": "0.1.99"
+  }
+}

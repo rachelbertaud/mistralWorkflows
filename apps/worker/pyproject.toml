@@ -1,0 +1,46 @@
+[project]
+name = "workflows-app"
+version = "0.1.0"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "utils",
+    "env",
+    "mistralai>=3.6.0",
+    "mistralai-workflows[mistralai]>=4.0.2,<5.0.0",
+    "pydantic>=2.14.1",
+    "structlog>=25.5.0",
+]
+
+[dependency-groups]
+# pytest + ty so the worker's own tests (`tests/`) and `worker:typecheck` run even when the optional
+# `testing` and `code-quality` capabilities are not selected. pytest-asyncio runs the async tests:
+# `worker:test` passes `asyncio_mode=auto` on the command line, the setting the `testing` capability's
+# pytest.ini makes, rather than a `[tool.pytest.ini_options]` table here: that table would make
+# apps/worker the pytest rootdir and drop the root `conftest.py` the vendored feature tests rely on.
+# Without `testing` there is no root `conftest.py`, so `worker:test` sets the part of its bootstrap
+# that keeps the suite offline in its own environment, where a set variable wins over `.env`:
+# workspace secrets, SDK telemetry and payload encryption off, and `RUN_PG_CONTRACT` empty so no
+# `*_pg.py` suite reaches `DATABASE_URL` without the throwaway database `testing` gives it
+# (`testing:test` runs those suites). `tools/uv.sh` already drops `AGENT`.
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "ty>=0.0.86",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "worker"
+
+[tool.uv.sources]
+utils = { workspace = true }
+env = { workspace = true }
+
+# Unlike `agent` and `mcp`, no `[tool.ty.src] exclude` for the workflows other capabilities vendor
+# into `src/worker/`: without `code-quality`, this is the only type check they get.
+[tool.ty.environment]
+python-version = "3.14"
+
